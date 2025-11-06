@@ -1,0 +1,17 @@
+<?xml version ="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <!-- Include all files from the 'schema' directory in alphabetical order -->
+    <includeAll path="schema/" relativeToChangelogFile="true"/>
+
+    <!-- Include all files from the 'data' directory -->
+    <includeAll path="features/" relativeToChangelogFile="true"/>
+
+    <!-- 3. Load test/dev data last. -->
+    <includeAll path="data/" relativeToChangelogFile="true"/>
+</databaseChangeLog>
+

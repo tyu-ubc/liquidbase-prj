@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16
+    container_name: msmri-ir-db
+    restart: unless-stopped
+    env_file:
+      - ./services/db/.env
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - msmri-ir-net
+
+  migration:
+    image: liquibase/liquibase
+    container_name: msmri-ir-migration
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./services/migration/changelog:/liquibase/changelog:ro
+      - ./services/migration/lib:/liquibase/lib:ro
+      - ./services/migration/liquibase.properties:/liquibase/liquibase.properties:ro
+    command: [
+      "--defaultsFile=/liquibase/liquibase.properties",
+      "update"
+    ]
+    networks:
+      - msmri-ir-net
+
+volumes:
+  db_data:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: ${PWD}/services/db/data 
+
+networks:
+  msmri-ir-net:
+    driver: bridge

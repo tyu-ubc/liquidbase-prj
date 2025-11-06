@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS msmri.users;
+CREATE TABLE msmri.users (
+    id SERIAL PRIMARY KEY,
+    public_id VARCHAR(100) UNIQUE NOT NULL,
+    role_id INT NOT NULL,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    last_login TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    active BOOLEAN DEFAULT TRUE,
+    FOREIGN KEY (role_id) REFERENCES roles(id)
+);

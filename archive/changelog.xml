@@ -1,0 +1,63 @@
+<?xml version ="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+        <!-- ChangeSet 1: Create the msmri schema -->
+        <changeSet id="20251103-01" author="timothyyu">
+            <comment>Create the msmri schema</comment>
+            <sql>
+                CREATE SCHEMA IF NOT EXISTS msmri;
+            </sql>
+        </changeSet>
+
+        <!-- Changeset 2: Create the users table in the msmri schema -->
+        <changeSet id="20251103-02" author="timothyyu">
+            <comment>Create the users table in the msmri schema</comment>
+            <createTable tableName="users" schemaName="msmri">
+                <column name="id" type="UUID">
+                    <constraints primaryKey="true" nullable="false"/>
+                </column>
+                <column name="username" type="VARCHAR(50)">
+                    <constraints nullable="false" unique="true"/>
+                </column>
+                <column name="email" type="VARCHAR(100)">
+                    <constraints nullable="false" unique="true"/>
+                </column>
+                <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                    <constraints nullable="false"/>
+                </column>
+            </createTable>
+        </changeSet>
+
+        <!-- Changeset 3: Seed initial data into the users table -->
+        <changeSet id="20251103-03" author="timothyyu">
+            <comment>Seed initial data into the users table</comment>
+            <insert tableName="users" schemaName="msmri">
+                <column name="id" value="550e8400-e29b-41d4-a716-446655440000"/>
+                <column name="username" value="tyu"/>
+                <column name="email" value="timothy.yu@ubc.ca"/>
+            </insert>
+        </changeSet>
+
+        <!-- Changeset 4: Create the site table in the msmri schema -->
+        <changeSet id="20251103-04" author="timothyyu">
+            <comment>Create the site table in the msmri schema</comment>
+            <createTable tableName="site" schemaName="msmri">
+                <column name="id" type="UUID">
+                    <constraints primaryKey="true" nullable="false"/>
+                </column>
+                <column name="site_name" type="VARCHAR(100)">
+                    <constraints nullable="false" unique="true"/>
+                </column>
+                <column name="location" type="VARCHAR(255)">
+                    <constraints nullable="true"/>
+                </column>
+                <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                    <constraints nullable="false"/>
+                </column>
+            </createTable>
+        </changeSet>
+</databaseChangeLog>
